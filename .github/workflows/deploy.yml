@@ -24,16 +24,15 @@ jobs:
       - name: Build and push Docker image
         run: |
           docker build \
-            --build-arg VITE_APP_TITLE="My Deployed React App"\
-            -t ${{ secrets.ACR_LOGIN_SERVER }}/my-react-app:${{ github.sha }} . 
-          docker push ${{ secrets.ACR_LOGIN_SERVER }}/my-react-app:${{ github.sha }}
+            -t ${{ secrets.ACR_LOGIN_SERVER }}/my-nuxt-app:${{ github.sha }} . 
+          docker push ${{ secrets.ACR_LOGIN_SERVER }}/my-nuxt-app:${{ github.sha }}
 
       - name: Deploy to Azure Web App
         run: |
           az webapp config container set \
-            --name my-react-docker-demo-syafiq \
+            --name syafiqnuxttailwind \
             --resource-group nuxt-tailwind \
-            --docker-custom-image-name ${{ secrets.ACR_LOGIN_SERVER }}/my-react-app:${{ github.sha }} \
+            --docker-custom-image-name ${{ secrets.ACR_LOGIN_SERVER }}/my-nuxt-app:${{ github.sha }} \
             --docker-registry-server-url https://${{ secrets.ACR_LOGIN_SERVER }} \
             --docker-registry-server-user ${{ secrets.ACR_USERNAME }} \
             --docker-registry-server-password ${{ secrets.ACR_PASSWORD }}
