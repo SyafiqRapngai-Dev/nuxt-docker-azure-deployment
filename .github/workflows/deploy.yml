@@ -32,7 +32,7 @@ jobs:
         run: |
           az webapp config container set \
             --name my-react-docker-demo-syafiq \
-            --resource-group rg-react-docker-demo \
+            --resource-group nuxt-tailwind \
             --docker-custom-image-name ${{ secrets.ACR_LOGIN_SERVER }}/my-react-app:${{ github.sha }} \
             --docker-registry-server-url https://${{ secrets.ACR_LOGIN_SERVER }} \
             --docker-registry-server-user ${{ secrets.ACR_USERNAME }} \
